@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+# Por defecto solo tests rápidos (sin modelos, < 5 s en total).
+# El test de extremo a extremo con modelos reales: pytest -m integration
+addopts = "-m 'not integration'"
+# Los valores por defecto de pytest (.*, build, dist, *.egg, venv) más los datos
+# locales: output/ puede contener copias de tests de experimentos
+norecursedirs = [".*", "build", "dist", "*.egg", "venv", "output", "input", "docs"]
+markers = [
+    "integration: pipeline completo con modelos reales (MLX) sobre un diálogo sintético (~30 s)",
+]
+testpaths = ["tests"]
+pythonpath = ["."]
